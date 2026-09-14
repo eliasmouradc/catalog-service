@@ -10,6 +10,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import br.edu.fag.catalogservice.service.InterfaseContr;
 
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @RestController
@@ -29,8 +35,22 @@ public ProdutoController(InterfaseContr servico){
         
         return service.criar(dados);
 
-    
+    }
+    @GetMapping("/{id}")
+    public ResponseEntity<Map<String, Object>> buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id);
     }
 
+    @GetMapping
+    public ResponseEntity<List<Map<String, Object>>> buscarAtivos(){
+        return service.buscarAtivos();
+    }
+
+    @PatchMapping("/{id}/deactivate")
+    public ResponseEntity<Map<String, Object>> desativar(@PathVariable Long id){
+        return service.desativar(id);
+    }
+    
+    
 
 }

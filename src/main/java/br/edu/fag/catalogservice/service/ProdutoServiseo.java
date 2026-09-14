@@ -10,6 +10,10 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import br.edu.fag.catalogservice.repository.ProdutoRepositorio;
 
+import java.util.List;
+import java.util.ArrayList;
+import br.edu.fag.catalogservice.modelo.Produto;
+
 @Service
 public class ProdutoServiseo implements InterfaseContr{
     
@@ -66,7 +70,7 @@ LocalDateTime criadoEm = LocalDateTime.now();
 Number chave = ProdutoRepositorio.salvar(nome,
                                         descricao,
                                         preco,
-                                        criadoEm);
+                                        criadoEm,true);
 
 Map<String, Object> resposta = new LinkedHashMap<>();
     resposta.put("id",chave.intValue());
@@ -75,9 +79,73 @@ Map<String, Object> resposta = new LinkedHashMap<>();
     resposta.put("preco", preco);
     resposta.put("criadoEm", criadoEm);
 
+    
+
 return ResponseEntity.status(HttpStatus.CREATED).body(resposta);
 
 }
+
+@Override
+public ResponseEntity<Map<String, Object>> buscarPorId(Long id){
+    try{
+        Produto produto = ProdutoRepositorio.buscarPorId(id);
+
+        Map<String, Object> resposta = new LinkedHashMap<>();
+        resposta.put("id", produto.getId());
+        resposta.put("nome", produto.getNome());
+        resposta.put("descricao", produto.getDescricao());
+        resposta.put("preco", produto.getPreco());
+        resposta.put("active", produto.getActive());
+        resposta.put("CriadoEm", produto.getCriadoEm());
+
+        return ResponseEntity.ok(resposta);
+    }catch(Exception excecao){
+        return ResponseEntity.notFound().build();
+    }
+}
+@Override 
+    public ResponseEntity<List<Map<String, Object>>> buscarAtivos(){
+
+        List<Produto> produtos = ProdutoRepositorio.buscarAtivos();
+        List<Map<String, Object>> resposta = new ArrayList<>();
+
+        for(Produto produto: produtos){
+            Map<String, Object> item = new LinkedHashMap<>();
+
+            item.put("id", produto.getId());
+            item.put("nome", produto.getNome());
+            item.put("descricao",produto.getDescricao());
+            item.put("preco", produto.getPreco());
+            item.put("active", produto.getActive());
+            item.put("CriadoEm", produto.getCriadoEm());
+
+            resposta.add(item);
+        }
+        return ResponseEntity.ok(resposta);
+    }
+
+@Override 
+    public ResponseEntity<Map<String, Object>> desativar(Long id){
+
+        try{
+            Produto produto = ProdutoRepositorio.buscarPorId(id);
+            ProdutoRepositorio.desativar(id);
+
+            Map<String, Object> resposta = new LinkedHashMap<>();
+
+            resposta.put("id", produto.getId());
+            resposta.put("nome", produto.getNome());
+            resposta.put("descricao", produto.getDescricao());
+            resposta.put("preco", produto.getPreco());
+            resposta.put("active", false);
+            resposta.put("CriadoEm", produto.getCriadoEm());
+
+            return ResponseEntity.ok(resposta);
+        }catch(Exception excecao){
+            return ResponseEntity.notFound().build();
+        }
+
+    }
 
 
     private String texto(Object valor) {

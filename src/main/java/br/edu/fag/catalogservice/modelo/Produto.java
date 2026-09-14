@@ -12,17 +12,19 @@ public class Produto {
     private String descricao;
     private Double preco;
     private LocalDateTime criadoEm;
+    private boolean active;
 
     public Produto(){
 
     }
 
-    public Produto(Long id, String nome, String descricao, Double preco, LocalDateTime criadoEm){
+    public Produto(Long id, String nome, String descricao, Double preco, LocalDateTime criadoEm, boolean active){
         this.id = id;
         this.nome = nome;
         this.descricao = descricao;
         this.preco = preco;
         this.criadoEm = criadoEm;
+        this.active = active;
     }
 
     public Long getId(){
@@ -45,7 +47,9 @@ public class Produto {
         return criadoEm;
     }
 
-
+    public  boolean getActive(){
+        return active;
+    }
 
 
 
